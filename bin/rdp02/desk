@@ -1,0 +1,25 @@
+#!/bin/bash
+set -eu
+base="$HOME/Software/rdp02/desktop"
+export XDG_CONFIG_HOME="$HOME/.config/rdp02"
+mkdir -p "$XDG_CONFIG_HOME/xfce4/xfconf/xfce-perchannel-xml"
+panel="$XDG_CONFIG_HOME/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+if [[ ! -e "$panel" ]]; then cp /etc/xdg/xfce4/panel/default.xml "$panel"; fi
+export XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_TYPE=x11 XDG_MENU_PREFIX=xfce- GDK_BACKEND=x11
+unset WAYLAND_DISPLAY SESSION_MANAGER
+export DISPLAY=:92 XAUTHORITY="$XDG_RUNTIME_DIR/rdp02.Xauthority"
+umask 077
+test ! -e /tmp/.X92-lock
+touch "$XAUTHORITY"
+printf 'add :92 . %s\n' "$(mcookie)" | xauth -q -f "$XAUTHORITY"
+"$base/usr/bin/Xvfb" :92 -screen 0 1920x1080x24 -nolisten tcp -auth "$XAUTHORITY" -noreset &
+xp=$!
+for i in {1..50}; do xdpyinfo >/dev/null 2>&1 && break; sleep .1; done
+xdpyinfo >/dev/null
+sleep .4
+xfwm4 --compositor=off &
+sleep .7
+xfdesktop &
+xfce4-panel --disable-wm-check &
+xfce4-terminal --disable-server --geometry=100x28+180+110 &
+wait "$xp"
