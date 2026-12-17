@@ -4,7 +4,7 @@
 
 ## 工作站操作手册
 
-- [从 02 连接 01 的无屏桌面](docs/01-远程桌面.md)涵盖日常连接、局域网与腾讯云切换、登录验收、换机恢复和黑屏排查。[启动脚本](bin/Connect-AIStation01.ps1)支持 `-Route Auto`、`-Route LAN`、`-Route Cloud` 和 `-Check`。
+- [从 02 连接 01 的无屏桌面](docs/01-远程桌面.md)涵盖日常连接、局域网与腾讯云切换、登录验收、换机恢复和黑屏排查。[启动脚本](bin/Connect-AIStation01.ps1)支持 `-Route Auto`、`-Route LAN`、`-Route Cloud`，可用 `-Check` 检查隧道，或用 `-Verify` 输入密码验证实际登录。
 - 本机的 SSH 配置和 RDP 连接文件留在用户的 .ssh 目录，仓库只提供占位符示例。
 
 ## 恢复全局规则
